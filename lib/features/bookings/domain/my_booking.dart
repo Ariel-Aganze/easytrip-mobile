@@ -1,3 +1,4 @@
+import 'package:easytrip/core/utils/city_time.dart';
 import 'package:equatable/equatable.dart';
 
 import 'package:easytrip/core/utils/money_formatter.dart';
@@ -76,7 +77,7 @@ class MyBooking extends Equatable {
       tripLabel: j['trip_label'] as String? ?? '',
       operatorName: j['operator_name'] as String? ?? '',
       canReview: j['can_review'] as bool? ?? false,
-      departure: date('departure_datetime'),
+      departure: cityTimeFromJson(j, 'departure_local', 'departure_datetime'),
       holdExpiresAt: date('hold_expires_at'),
       refundStatus: j['refund_status'] as String?,
       refundAmount: j['refund_amount'] == null

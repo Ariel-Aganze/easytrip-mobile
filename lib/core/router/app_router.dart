@@ -1,3 +1,4 @@
+import 'package:easytrip/features/scanner/presentation/pages/agent_trips_page.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -119,6 +120,9 @@ GoRouter buildRouter(AuthBloc authBloc) {
           path: AppRoutes.notifications,
           builder: (_, __) => const NotificationsPage()),
       GoRoute(path: AppRoutes.scanner, builder: (_, __) => const ScannerPage()),
+      GoRoute(
+          path: AppRoutes.agentTrips,
+          builder: (_, __) => const AgentTripsPage()),
     ],
     redirect: (context, state) {
       final authState = authBloc.state;

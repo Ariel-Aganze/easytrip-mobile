@@ -10,7 +10,10 @@ import 'auth_interceptor.dart';
 /// with `mapDioException` (see `dio_error_mapper.dart`). Auth headers and token
 /// refresh are handled by the [AuthInterceptor].
 class ApiClient {
-  ApiClient({required TokenStorage tokenStorage}) {
+  ApiClient({
+    required TokenStorage tokenStorage,
+    String Function()? language,
+  }) {
     final baseOptions = BaseOptions(
       baseUrl: AppConfig.apiBaseUrl,
       connectTimeout: AppConfig.connectTimeout,
@@ -26,6 +29,16 @@ class ApiClient {
       tokenStorage: tokenStorage,
       refreshDio: _refreshDio,
     );
+    if (language != null) {
+      _dio.interceptors.add(
+        InterceptorsWrapper(
+          onRequest: (options, handler) {
+            options.headers['Accept-Language'] = language();
+            handler.next(options);
+          },
+        ),
+      );
+    }
     _dio.interceptors.add(_authInterceptor);
   }
 

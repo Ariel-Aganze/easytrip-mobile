@@ -284,5 +284,43 @@
   "vehicleTaxi": "Taxi",
   "amenityAc": "Air conditioning",
   "ticketNotFound": "Ticket not found. Pull to refresh your tickets.",
-  "ticketStatusNoShow": "Not boarded"
+  "ticketStatusNoShow": "Not boarded",
+  "notifPrefsTitle": "Notifications",
+  "notifPrefsLanguage": "Message language",
+  "notifEmail": "Email",
+  "notifSms": "SMS",
+  "notifWhatsapp": "WhatsApp",
+  "notifPush": "Push notifications",
+  "notifPrefsSaved": "Preferences saved",
+  "agentTripsTitle": "Departures",
+  "agentTripsEmpty": "No departures on this day.",
+  "agentToday": "Today",
+  "agentTomorrow": "Tomorrow",
+  "agentPickDate": "Pick a date",
+  "agentBoardedCount": "{boarded}/{expected} boarded",
+  "agentDriver": "Driver: {name}",
+  "agentCompleted": "Completed",
+  "manifestTitle": "Passengers",
+  "manifestEmpty": "No passengers yet.",
+  "manifestBoarded": "Boarded",
+  "manifestWaiting": "Not yet boarded",
+  "manifestCancelled": "Cancelled",
+  "scanAction": "Scan tickets",
+  "@agentBoardedCount": {
+    "placeholders": {
+      "boarded": {
+        "type": "int"
+      },
+      "expected": {
+        "type": "int"
+      }
+    }
+  },
+  "@agentDriver": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

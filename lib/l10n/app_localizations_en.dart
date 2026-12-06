@@ -669,4 +669,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ticketStatusNoShow => 'Not boarded';
+
+  @override
+  String get notifPrefsTitle => 'Notifications';
+
+  @override
+  String get notifPrefsLanguage => 'Message language';
+
+  @override
+  String get notifEmail => 'Email';
+
+  @override
+  String get notifSms => 'SMS';
+
+  @override
+  String get notifWhatsapp => 'WhatsApp';
+
+  @override
+  String get notifPush => 'Push notifications';
+
+  @override
+  String get notifPrefsSaved => 'Preferences saved';
+
+  @override
+  String get agentTripsTitle => 'Departures';
+
+  @override
+  String get agentTripsEmpty => 'No departures on this day.';
+
+  @override
+  String get agentToday => 'Today';
+
+  @override
+  String get agentTomorrow => 'Tomorrow';
+
+  @override
+  String get agentPickDate => 'Pick a date';
+
+  @override
+  String agentBoardedCount(int boarded, int expected) {
+    return '$boarded/$expected boarded';
+  }
+
+  @override
+  String agentDriver(String name) {
+    return 'Driver: $name';
+  }
+
+  @override
+  String get agentCompleted => 'Completed';
+
+  @override
+  String get manifestTitle => 'Passengers';
+
+  @override
+  String get manifestEmpty => 'No passengers yet.';
+
+  @override
+  String get manifestBoarded => 'Boarded';
+
+  @override
+  String get manifestWaiting => 'Not yet boarded';
+
+  @override
+  String get manifestCancelled => 'Cancelled';
+
+  @override
+  String get scanAction => 'Scan tickets';
 }

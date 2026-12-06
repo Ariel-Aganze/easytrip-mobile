@@ -1,3 +1,4 @@
+import 'package:easytrip/features/scanner/data/agent_trips_repository.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 
@@ -67,8 +68,15 @@ Future<void> configureDependencies() async {
   );
   sl.registerLazySingleton<TokenStorage>(() => TokenStorage(sl()));
   sl.registerLazySingleton<TicketCache>(() => TicketCache(sl()));
-  sl.registerLazySingleton<ApiClient>(() => ApiClient(tokenStorage: sl()));
-  sl.registerLazySingleton<LocaleCubit>(() => LocaleCubit());
+  sl.registerLazySingleton<LocaleCubit>(() => LocaleCubit(storage: sl()));
+  await sl<LocaleCubit>().load();
+  sl.registerLazySingleton<ApiClient>(
+    () => ApiClient(
+      tokenStorage: sl(),
+      // Backend error messages come back in the app's language.
+      language: () => sl<LocaleCubit>().state.languageCode,
+    ),
+  );
 
   // ---- Auth: data ----
   sl.registerLazySingleton<AuthRemoteDataSource>(
@@ -112,6 +120,10 @@ Future<void> configureDependencies() async {
   // ---- Boarding scanner (agents / operators) ----
   sl.registerLazySingleton<ScannerRepository>(
       () => ScannerRepository(sl<ApiClient>().dio));
+  sl.registerLazySingleton<AgentTripsRepository>(
+      () => AgentTripsRepository(sl<ApiClient>().dio));
+  sl.registerLazySingleton<NotificationPrefsRepository>(
+      () => NotificationPrefsRepository(sl<ApiClient>().dio));
 
   // ---- Geo ----
   sl.registerLazySingleton<GeoRemoteDataSource>(

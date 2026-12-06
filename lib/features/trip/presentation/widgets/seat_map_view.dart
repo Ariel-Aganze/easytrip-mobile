@@ -110,6 +110,7 @@ class SeatMapView extends StatelessWidget {
         width: 44,
         height: 44,
         child: Material(
+          key: Key('seat-${seat.number}'),
           color: bg,
           borderRadius: BorderRadius.circular(10),
           child: InkWell(

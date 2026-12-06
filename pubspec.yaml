@@ -42,6 +42,11 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  # On-device end-to-end test (integration_test/); crypto signs the dev
+  # payment webhook there.
+  integration_test:
+    sdk: flutter
+  crypto: 3.0.7
   bloc_test: 9.1.7
   mocktail: 1.0.4
   flutter_lints: ^4.0.0

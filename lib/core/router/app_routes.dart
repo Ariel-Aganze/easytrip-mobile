@@ -24,6 +24,7 @@ class AppRoutes {
   static const booking = '/bookings/:id';
   static const notifications = '/notifications';
   static const scanner = '/scan';
+  static const agentTrips = '/agent/trips';
 
   /// Kept for older deep links; redirects to [search].
   static const home = '/home';

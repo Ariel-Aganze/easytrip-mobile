@@ -1,3 +1,4 @@
+import 'package:easytrip/core/utils/city_time.dart';
 import 'package:easytrip/core/utils/money_formatter.dart';
 import 'package:easytrip/features/ticket/domain/entities/ticket.dart';
 import 'package:easytrip/features/ticket/domain/entities/ticket_status.dart';
@@ -49,7 +50,10 @@ class TicketModel {
       bookingReference: json['booking_reference'] as String? ?? '',
       origin: json['origin'] as String? ?? '',
       destination: json['destination'] as String? ?? '',
-      departureDatetime: json['departure_datetime'] as String? ?? '',
+      // Departure city's wall-clock time (older cached copies hold UTC).
+      departureDatetime:
+          (json['departure_local'] ?? json['departure_datetime']) as String? ??
+              '',
       operatorName: json['operator_name'] as String? ?? '',
       vehicle: json['vehicle'] as String? ?? '',
       passengerName: json['passenger_name'] as String? ?? '',
@@ -70,7 +74,7 @@ class TicketModel {
         'booking_reference': bookingReference,
         'origin': origin,
         'destination': destination,
-        'departure_datetime': departureDatetime,
+        'departure_local': departureDatetime,
         'operator_name': operatorName,
         'vehicle': vehicle,
         'passenger_name': passengerName,
@@ -91,7 +95,7 @@ class TicketModel {
       bookingReference: bookingReference,
       origin: origin,
       destination: destination,
-      departure: DateTime.tryParse(departureDatetime)?.toLocal() ??
+      departure: parseCityTime(departureDatetime) ??
           DateTime.fromMillisecondsSinceEpoch(0),
       operatorName: operatorName,
       vehicle: vehicle,

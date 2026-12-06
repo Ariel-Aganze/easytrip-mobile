@@ -6,10 +6,12 @@ import 'package:easytrip/core/utils/result.dart';
 import 'package:easytrip/features/account/data/account_repository.dart';
 import 'package:easytrip/features/auth/domain/entities/auth_user.dart';
 import 'package:easytrip/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:easytrip/features/notifications/data/notifications_repository.dart';
 import 'package:easytrip/l10n/app_localizations.dart';
 import 'package:easytrip/shared/widgets/error_banner.dart';
 
-/// Account tab: profile, phone verification, password, logout (SRS §29).
+/// Account tab: profile, phone verification, password, notification
+/// preferences, logout (SRS §29).
 class AccountPage extends StatelessWidget {
   const AccountPage({super.key});
 
@@ -34,6 +36,8 @@ class AccountPage extends StatelessWidget {
         _PhoneCard(user: user),
         const SizedBox(height: 16),
         const _PasswordCard(),
+        const SizedBox(height: 16),
+        const NotificationPrefsCard(),
         const SizedBox(height: 24),
         OutlinedButton.icon(
           onPressed: () => context.read<AuthBloc>().add(const AuthLoggedOut()),
@@ -304,6 +308,85 @@ class _PasswordCardState extends State<_PasswordCard> with _Action {
                 ),
         child: Text(l10n.changePassword),
       ),
+    ]);
+  }
+}
+
+/// Which channels we may use, and the language of SMS / emails / pushes.
+/// Each change is saved right away.
+class NotificationPrefsCard extends StatefulWidget {
+  const NotificationPrefsCard({super.key});
+  @override
+  State<NotificationPrefsCard> createState() => NotificationPrefsCardState();
+}
+
+class NotificationPrefsCardState extends State<NotificationPrefsCard>
+    with _Action {
+  NotificationPrefs? _prefs;
+  String? _loadError;
+
+  @override
+  void initState() {
+    super.initState();
+    sl<NotificationPrefsRepository>().get().then((r) {
+      if (!mounted) return;
+      setState(() => switch (r) {
+            Ok(value: final p) => _prefs = p,
+            Err(failure: final f) => _loadError = f.message,
+          });
+    });
+  }
+
+  Future<void> _change(NotificationPrefs next) async {
+    final previous = _prefs;
+    setState(() => _prefs = next); // optimistic
+    await run<NotificationPrefs>(
+        () => sl<NotificationPrefsRepository>().save(next),
+        done: AppLocalizations.of(context).notifPrefsSaved,
+        onOk: (saved) => _prefs = saved);
+    // On failure run() shows the error; put the old values back.
+    if (mounted && error != null) setState(() => _prefs = previous);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final p = _prefs;
+    if (p == null) {
+      return _Section(title: l10n.notifPrefsTitle, children: [
+        if (_loadError != null)
+          ErrorBanner(message: _loadError!)
+        else
+          const Center(child: CircularProgressIndicator()),
+      ]);
+    }
+    Widget toggle(
+            String label, bool value, NotificationPrefs Function(bool) f) =>
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(label),
+          value: value,
+          onChanged: busy ? null : (v) => _change(f(v)),
+        );
+    return _Section(title: l10n.notifPrefsTitle, children: [
+      ...feedback(context),
+      Row(children: [
+        Expanded(child: Text(l10n.notifPrefsLanguage)),
+        SegmentedButton<String>(
+          segments: const [
+            ButtonSegment(value: 'en', label: Text('EN')),
+            ButtonSegment(value: 'fr', label: Text('FR')),
+          ],
+          selected: {p.language},
+          onSelectionChanged:
+              busy ? null : (s) => _change(p.copyWith(language: s.first)),
+        ),
+      ]),
+      const SizedBox(height: 4),
+      toggle(l10n.notifSms, p.sms, (v) => p.copyWith(sms: v)),
+      toggle(l10n.notifWhatsapp, p.whatsapp, (v) => p.copyWith(whatsapp: v)),
+      toggle(l10n.notifEmail, p.email, (v) => p.copyWith(email: v)),
+      toggle(l10n.notifPush, p.push, (v) => p.copyWith(push: v)),
     ]);
   }
 }

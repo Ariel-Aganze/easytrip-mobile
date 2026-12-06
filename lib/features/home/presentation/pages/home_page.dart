@@ -27,6 +27,12 @@ class HomeShell extends StatelessWidget {
       appBar: AppBar(
         title: const AppLogo(size: 30),
         actions: [
+          if (user?.role == UserRole.agent)
+            IconButton(
+              tooltip: l10n.agentTripsTitle,
+              onPressed: () => context.push(AppRoutes.agentTrips),
+              icon: const Icon(Icons.departure_board),
+            ),
           if (canScan)
             IconButton(
               tooltip: l10n.scanTickets,

@@ -1,3 +1,4 @@
+import 'package:easytrip/core/utils/city_time.dart';
 import 'package:easytrip/core/utils/money_formatter.dart';
 import 'package:easytrip/features/search/domain/entities/trip_summary.dart';
 
@@ -42,8 +43,12 @@ class TripSummaryModel {
       operatorName: json['operator_name'] as String? ?? '',
       origin: json['origin'] as String? ?? '',
       destination: json['destination'] as String? ?? '',
-      departureDatetime: json['departure_datetime'] as String? ?? '',
-      arrivalDatetime: json['arrival_datetime'] as String?,
+      // Departure city's wall-clock time (falls back to UTC for old servers).
+      departureDatetime:
+          (json['departure_local'] ?? json['departure_datetime']) as String? ??
+              '',
+      arrivalDatetime:
+          (json['arrival_local'] ?? json['arrival_datetime']) as String?,
       durationMinutes: (json['duration_minutes'] as num?)?.toInt(),
       price: json['price']?.toString() ?? '0',
       currency: json['currency'] as String? ?? '',
@@ -60,11 +65,9 @@ class TripSummaryModel {
       operatorName: operatorName,
       origin: origin,
       destination: destination,
-      departure: DateTime.tryParse(departureDatetime)?.toLocal() ??
+      departure: parseCityTime(departureDatetime) ??
           DateTime.fromMillisecondsSinceEpoch(0),
-      arrival: arrivalDatetime != null
-          ? DateTime.tryParse(arrivalDatetime!)?.toLocal()
-          : null,
+      arrival: parseCityTime(arrivalDatetime),
       durationMinutes: durationMinutes,
       price: Money.parse(price),
       currency: currency,

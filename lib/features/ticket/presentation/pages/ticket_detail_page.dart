@@ -198,43 +198,55 @@ class _StatusNote extends StatelessWidget {
 
 /// `/tickets/:id`: resolves the ticket from the offline copy first (works with
 /// no signal), then from the API, then shows the normal ticket page.
-class TicketDetailRoute extends StatelessWidget {
+/// Opens a ticket by id. Offline-first: the encrypted cached copy shows at
+/// once (boarding without signal), then a fresh copy from the API replaces it
+/// when online, so a ticket scanned at the gate shows as used.
+class TicketDetailRoute extends StatefulWidget {
   const TicketDetailRoute({super.key, required this.ticketId});
 
   final String ticketId;
 
-  Future<Ticket?> _find() async {
+  @override
+  State<TicketDetailRoute> createState() => _TicketDetailRouteState();
+}
+
+class _TicketDetailRouteState extends State<TicketDetailRoute> {
+  Ticket? _ticket;
+  bool _done = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
     final repo = sl<TicketRepository>();
-    bool match(Ticket t) => t.id == ticketId;
+    bool match(Ticket t) => t.id == widget.ticketId;
     final cached = (await repo.getCachedTickets()).where(match);
-    if (cached.isNotEmpty) return cached.first;
-    final result = await repo.getMyTickets();
-    if (result case Ok(value: final tickets)) {
-      final fresh = tickets.where(match);
-      if (fresh.isNotEmpty) return fresh.first;
-    }
-    return null;
+    if (!mounted) return;
+    if (cached.isNotEmpty) setState(() => _ticket = cached.first);
+    final result = await repo.getMyTickets(); // also refreshes the cache
+    if (!mounted) return;
+    setState(() {
+      if (result case Ok(value: final tickets)) {
+        final fresh = tickets.where(match);
+        if (fresh.isNotEmpty) _ticket = fresh.first;
+      }
+      _done = true;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<Ticket?>(
-      future: _find(),
-      builder: (context, snap) {
-        if (snap.connectionState != ConnectionState.done) {
-          return const Scaffold(
-              body: Center(child: CircularProgressIndicator()));
-        }
-        final ticket = snap.data;
-        if (ticket == null) {
-          return Scaffold(
-            appBar: AppBar(),
-            body: Center(
-                child: Text(AppLocalizations.of(context).ticketNotFound)),
-          );
-        }
-        return TicketDetailPage(ticket: ticket);
-      },
+    final ticket = _ticket;
+    if (ticket != null) return TicketDetailPage(ticket: ticket);
+    if (!_done) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    return Scaffold(
+      appBar: AppBar(),
+      body: Center(child: Text(AppLocalizations.of(context).ticketNotFound)),
     );
   }
 }

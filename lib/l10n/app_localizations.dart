@@ -1307,6 +1307,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not boarded'**
   String get ticketStatusNoShow;
+
+  /// No description provided for @notifPrefsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifPrefsTitle;
+
+  /// No description provided for @notifPrefsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message language'**
+  String get notifPrefsLanguage;
+
+  /// No description provided for @notifEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get notifEmail;
+
+  /// No description provided for @notifSms.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS'**
+  String get notifSms;
+
+  /// No description provided for @notifWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get notifWhatsapp;
+
+  /// No description provided for @notifPush.
+  ///
+  /// In en, this message translates to:
+  /// **'Push notifications'**
+  String get notifPush;
+
+  /// No description provided for @notifPrefsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences saved'**
+  String get notifPrefsSaved;
+
+  /// No description provided for @agentTripsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Departures'**
+  String get agentTripsTitle;
+
+  /// No description provided for @agentTripsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No departures on this day.'**
+  String get agentTripsEmpty;
+
+  /// No description provided for @agentToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get agentToday;
+
+  /// No description provided for @agentTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get agentTomorrow;
+
+  /// No description provided for @agentPickDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get agentPickDate;
+
+  /// No description provided for @agentBoardedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{boarded}/{expected} boarded'**
+  String agentBoardedCount(int boarded, int expected);
+
+  /// No description provided for @agentDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver: {name}'**
+  String agentDriver(String name);
+
+  /// No description provided for @agentCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get agentCompleted;
+
+  /// No description provided for @manifestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Passengers'**
+  String get manifestTitle;
+
+  /// No description provided for @manifestEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No passengers yet.'**
+  String get manifestEmpty;
+
+  /// No description provided for @manifestBoarded.
+  ///
+  /// In en, this message translates to:
+  /// **'Boarded'**
+  String get manifestBoarded;
+
+  /// No description provided for @manifestWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet boarded'**
+  String get manifestWaiting;
+
+  /// No description provided for @manifestCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get manifestCancelled;
+
+  /// No description provided for @scanAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan tickets'**
+  String get scanAction;
 }
 
 class _AppLocalizationsDelegate

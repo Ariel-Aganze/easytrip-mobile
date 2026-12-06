@@ -60,3 +60,77 @@ class NotificationsRepository {
     }
   }
 }
+
+/// GET/PUT /notifications/preferences/ — message language and channels.
+class NotificationPrefs {
+  const NotificationPrefs({
+    required this.language,
+    required this.email,
+    required this.sms,
+    required this.whatsapp,
+    required this.push,
+  });
+
+  factory NotificationPrefs.fromJson(Map<String, dynamic> j) =>
+      NotificationPrefs(
+        language: j['language'] as String? ?? 'en',
+        email: j['email_enabled'] as bool? ?? true,
+        sms: j['sms_enabled'] as bool? ?? true,
+        whatsapp: j['whatsapp_enabled'] as bool? ?? true,
+        push: j['push_enabled'] as bool? ?? true,
+      );
+
+  final String language; // en | fr
+  final bool email;
+  final bool sms;
+  final bool whatsapp;
+  final bool push;
+
+  NotificationPrefs copyWith(
+          {String? language,
+          bool? email,
+          bool? sms,
+          bool? whatsapp,
+          bool? push}) =>
+      NotificationPrefs(
+        language: language ?? this.language,
+        email: email ?? this.email,
+        sms: sms ?? this.sms,
+        whatsapp: whatsapp ?? this.whatsapp,
+        push: push ?? this.push,
+      );
+
+  Map<String, dynamic> toJson() => {
+        'language': language,
+        'email_enabled': email,
+        'sms_enabled': sms,
+        'whatsapp_enabled': whatsapp,
+        'push_enabled': push,
+      };
+}
+
+class NotificationPrefsRepository {
+  NotificationPrefsRepository(this._dio);
+  final Dio _dio;
+
+  Future<Result<NotificationPrefs>> get() async {
+    try {
+      final res =
+          await _dio.get<Map<String, dynamic>>('/notifications/preferences/');
+      return Ok(NotificationPrefs.fromJson(res.data!));
+    } on DioException catch (e) {
+      return Err(failureFromException(mapDioException(e)));
+    }
+  }
+
+  Future<Result<NotificationPrefs>> save(NotificationPrefs prefs) async {
+    try {
+      final res = await _dio.put<Map<String, dynamic>>(
+          '/notifications/preferences/',
+          data: prefs.toJson());
+      return Ok(NotificationPrefs.fromJson(res.data!));
+    } on DioException catch (e) {
+      return Err(failureFromException(mapDioException(e)));
+    }
+  }
+}

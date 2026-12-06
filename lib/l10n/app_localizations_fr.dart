@@ -673,4 +673,71 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ticketStatusNoShow => 'Non embarqué';
+
+  @override
+  String get notifPrefsTitle => 'Notifications';
+
+  @override
+  String get notifPrefsLanguage => 'Langue des messages';
+
+  @override
+  String get notifEmail => 'E-mail';
+
+  @override
+  String get notifSms => 'SMS';
+
+  @override
+  String get notifWhatsapp => 'WhatsApp';
+
+  @override
+  String get notifPush => 'Notifications push';
+
+  @override
+  String get notifPrefsSaved => 'Préférences enregistrées';
+
+  @override
+  String get agentTripsTitle => 'Départs';
+
+  @override
+  String get agentTripsEmpty => 'Aucun départ ce jour-là.';
+
+  @override
+  String get agentToday => 'Aujourd\'hui';
+
+  @override
+  String get agentTomorrow => 'Demain';
+
+  @override
+  String get agentPickDate => 'Choisir une date';
+
+  @override
+  String agentBoardedCount(int boarded, int expected) {
+    return '$boarded/$expected embarqués';
+  }
+
+  @override
+  String agentDriver(String name) {
+    return 'Chauffeur : $name';
+  }
+
+  @override
+  String get agentCompleted => 'Terminé';
+
+  @override
+  String get manifestTitle => 'Passagers';
+
+  @override
+  String get manifestEmpty => 'Aucun passager pour l\'instant.';
+
+  @override
+  String get manifestBoarded => 'Embarqué';
+
+  @override
+  String get manifestWaiting => 'Pas encore embarqué';
+
+  @override
+  String get manifestCancelled => 'Annulé';
+
+  @override
+  String get scanAction => 'Scanner les billets';
 }
